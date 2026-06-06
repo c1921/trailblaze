@@ -3,5 +3,7 @@ name = "trailblaze"
 version = "0.1.0"
 edition = "2024"
 
+# For faster iteration on Linux/macOS, add "dynamic_linking" to the features list.
+# This is NOT supported on Windows MSVC (DLL export symbol limit of 65535).
 [dependencies]
-bevy = "0.18.1"
+bevy = { version = "0.18.1", default-features = false, features = ["2d"] }
